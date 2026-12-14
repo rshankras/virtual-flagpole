@@ -1,0 +1,26 @@
+{% extends "flagpole/base.html" %}
+{% block title %}{{ event.name }}: race officer{% endblock %}
+{% block body %}
+<main id="main" class="mx-auto max-w-5xl px-4 pb-10 pt-4">
+  <header class="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+    <div>
+      <p class="text-sm font-semibold uppercase tracking-wide text-red-700">Race officer panel</p>
+      <h1 class="text-2xl font-bold">{{ event.name }}</h1>
+    </div>
+    <p class="text-sm text-slate-600">Public page: <a class="text-blue-700 underline" href="{% url 'flagpole:flagpole' event.slug %}">{{ request.get_host }}{% url 'flagpole:flagpole' event.slug %}</a></p>
+  </header>
+  {% include "flagpole/partials/connection.html" %}
+  {# Polls too, so a second officer tablet stays in step. #}
+  <div id="officer-main"
+       hx-get="{% url 'flagpole:current' event.slug %}" hx-vals='{"mode": "officer"}'
+       hx-trigger="every 3s" hx-include="#state-version" hx-swap="innerHTML">
+    {% include "flagpole/partials/officer_main.html" %}
+  </div>
+  {# The confirm sheet for a hoist or a lower is swapped in here. #}
+  <div id="sheet"></div>
+  <footer class="mt-8 border-t border-slate-200 pt-4">
+    {% include "flagpole/partials/disclaimer.html" %}
+    <p class="mt-2 text-sm"><a class="text-blue-700 underline" href="{% url 'flagpole:guide' %}">Guide for race officers</a></p>
+  </footer>
+</main>
+{% endblock %}

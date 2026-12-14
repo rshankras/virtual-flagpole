@@ -1,0 +1,17 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Virtual flagpole{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'flagpole/app.css' %}">
+  <script src="{% static 'flagpole/htmx.min.js' %}" defer></script>
+  <script src="{% static 'flagpole/app.js' %}" defer></script>
+</head>
+<body class="{% block body_class %}min-h-screen bg-slate-50 text-slate-900{% endblock %}" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:p-3 focus:bg-white">Skip to content</a>
+  {% block body %}{% endblock %}
+  {# Changes are read out to screen readers from here; app.js fills it after each update. #}
+  <div id="announcer" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
+</body>
+</html>

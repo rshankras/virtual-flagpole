@@ -1,0 +1,14 @@
+{% load flags %}
+<article class="rounded-2xl bg-white shadow-sm ring-2 {% if hoist.signal.kind == 'message' %}ring-slate-400{% else %}ring-slate-800{% endif %} {% if big %}p-5{% else %}p-4{% endif %}" data-highlight>
+  <div class="flex items-start gap-4">
+    <div class="shrink-0">{% if big %}{% signal_flags hoist.signal hoist.number "lg" %}{% else %}{% signal_flags hoist.signal hoist.number "md" %}{% endif %}</div>
+    <div class="min-w-0">
+      <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">{% if hoist.signal.kind == 'message' %}Event message{% else %}Flag signal{% endif %}</p>
+      <h3 class="{% if big %}text-3xl{% else %}text-xl{% endif %} font-black leading-tight">{{ hoist.title }}</h3>
+    </div>
+  </div>
+  <p class="mt-3 {% if big %}text-xl{% else %}text-lg{% endif %} font-medium leading-snug">{{ hoist.meaning }}</p>
+  {% if hoist.note %}<p class="mt-2 rounded-lg bg-slate-100 p-2 text-slate-800">{{ hoist.note }}</p>{% endif %}
+  <p class="mt-3 text-slate-600">Up since <time class="font-semibold text-slate-900" datetime="{{ hoist.raised_at|date:'c' }}">{{ hoist.raised_at|time:"H:i" }}</time>
+    <span data-ago="{{ hoist.raised_at|date:'c' }}"></span></p>
+</article>

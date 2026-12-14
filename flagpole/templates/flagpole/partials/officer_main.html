@@ -1,0 +1,55 @@
+{% load flags %}
+<input type="hidden" id="state-version" name="v" value="{{ version }}">
+{% if error %}
+<div role="alert" class="mb-4 rounded-lg border-2 border-red-600 bg-red-50 p-3 font-semibold text-red-900">{{ error }}</div>
+{% endif %}
+{% if undoable %}
+<div class="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-amber-100 p-3 ring-2 ring-amber-500" data-undo-until="{{ undo_deadline|date:'c' }}">
+  <p class="font-semibold">Hoisted {{ undoable.title }}. Wrong tap? Undo within <span data-countdown>60</span> s.</p>
+  <button hx-post="{% url 'flagpole:undo' event.slug undoable.id %}" hx-target="#officer-main" hx-disabled-elt="this"
+          class="min-h-12 rounded-lg bg-amber-700 px-5 font-bold text-white hover:bg-amber-800">Undo</button>
+</div>
+{% endif %}
+<div class="grid gap-6 lg:grid-cols-[1fr_20rem]">
+  <div>
+    <section aria-labelledby="flying-heading">
+      <h2 id="flying-heading" class="text-lg font-bold">Flying now</h2>
+      <ul class="mt-2 grid gap-2">
+        {% for h in flying %}
+        <li class="flex items-center gap-3 rounded-xl bg-white p-3 ring-2 ring-slate-800">
+          {% signal_flags h.signal h.number "md" %}
+          <div class="min-w-0 flex-1">
+            <p class="text-lg font-bold">{{ h.title }}</p>
+            <p class="text-sm text-slate-600">Up since {{ h.raised_at|time:"H:i" }}{% if h.note %} · {{ h.note }}{% endif %}</p>
+          </div>
+          <button hx-get="{% url 'flagpole:confirm_lower' event.slug h.id %}" hx-target="#sheet"
+                  class="min-h-12 rounded-lg border-2 border-slate-800 px-5 font-bold hover:bg-slate-100">Lower</button>
+        </li>
+        {% empty %}
+        <li class="rounded-xl bg-white p-4 text-slate-700 ring-1 ring-slate-200">Nothing flying. Public screens show "No signals. Racing is on schedule."</li>
+        {% endfor %}
+      </ul>
+    </section>
+    <section class="mt-6" aria-labelledby="hoist-heading">
+      <h2 id="hoist-heading" class="text-lg font-bold">Hoist a signal</h2>
+      <p class="text-sm text-slate-600">Tap a signal, then confirm. If it contradicts a signal already flying, that one comes down; the confirm step says which.</p>
+      {% regroup signals by kind as kinds %}
+      {% for kind in kinds %}
+      <h3 class="mt-4 text-sm font-semibold uppercase tracking-wide text-slate-500">{% if kind.grouper == 'flag' %}Flag signals{% else %}Event messages (not flags){% endif %}</h3>
+      <div class="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-3">
+        {% for s in kind.list %}
+        <button hx-get="{% url 'flagpole:confirm_hoist' event.slug s.code %}" hx-target="#sheet"
+                class="flex min-h-28 flex-col items-start justify-between gap-2 rounded-xl bg-white p-3 text-left ring-2 hover:bg-blue-50 {% if s.code in flying_codes %}ring-blue-700{% else %}ring-slate-300{% endif %}">
+          {% signal_flags s None "md" %}
+          <span class="font-bold leading-tight">{{ s.name }}{% if s.code in flying_codes %} <span class="text-sm font-semibold text-blue-700">(flying)</span>{% endif %}</span>
+        </button>
+        {% endfor %}
+      </div>
+      {% endfor %}
+    </section>
+  </div>
+  <section aria-labelledby="log-heading">
+    <h2 id="log-heading" class="text-lg font-bold">Today's log</h2>
+    {% include "flagpole/partials/log.html" %}
+  </section>
+</div>

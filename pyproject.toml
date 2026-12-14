@@ -1,0 +1,10 @@
+[project]
+name = "virtual-flagpole"
+version = "0.1.0"
+description = "Race signals shown live on phones and a clubhouse screen. Demo with made-up data."
+requires-python = ">=3.12"
+dependencies = [
+    "django>=6.1.4",
+    "httpx[http2]>=0.29.0",
+    "pyjwt[crypto]>=2.15.1",
+]

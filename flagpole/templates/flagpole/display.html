@@ -1,0 +1,21 @@
+{% extends "flagpole/base.html" %}
+{% block title %}{{ event.name }}: clubhouse screen{% endblock %}
+{% block body_class %}min-h-screen bg-slate-950 text-white{% endblock %}
+{% block body %}
+<main id="main" class="flex min-h-screen flex-col p-[3vmin]">
+  <header class="flex items-center justify-between gap-4">
+    <h1 class="text-[min(3.5vw,2.5rem)] font-bold">{{ event.name }}</h1>
+    <div class="flex items-center gap-4">
+      <p class="font-mono text-[min(3.5vw,2.5rem)] tabular-nums" data-clock aria-hidden="true"></p>
+      {% include "flagpole/partials/sound_toggle.html" with dark=True %}
+    </div>
+  </header>
+  {% include "flagpole/partials/connection.html" with extra_class="mt-4 text-2xl" %}
+  <div id="live" data-live class="flex flex-1 flex-col justify-center"
+       hx-get="{% url 'flagpole:current' event.slug %}" hx-vals='{"mode": "display"}'
+       hx-trigger="every 3s" hx-include="#state-version" hx-swap="innerHTML">
+    {% include "flagpole/partials/display_live.html" %}
+  </div>
+  <footer class="mt-4">{% include "flagpole/partials/disclaimer.html" with dark=True %}</footer>
+</main>
+{% endblock %}

@@ -1,0 +1,12 @@
+{
+  "name": "virtual-flagpole",
+  "private": true,
+  "scripts": {
+    "css": "tailwindcss -i flagpole/css/input.css -o flagpole/static/flagpole/app.css --minify",
+    "css:watch": "tailwindcss -i flagpole/css/input.css -o flagpole/static/flagpole/app.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}

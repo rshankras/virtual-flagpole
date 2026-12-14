@@ -1,0 +1,16 @@
+{% load flags %}
+<div class="fixed inset-0 z-10 flex items-end justify-center bg-slate-900/60 p-4 sm:items-center" data-sheet>
+  <form hx-post="{% url 'flagpole:confirm_lower' event.slug hoist.id %}" hx-target="#officer-main" hx-disabled-elt="find button[type=submit]"
+        class="w-full max-w-md rounded-2xl bg-white p-5 shadow-xl" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    {% csrf_token %}
+    <div class="flex items-center gap-4">
+      {% signal_flags hoist.signal hoist.number "md" %}
+      <h2 id="confirm-title" class="text-2xl font-black">Lower {{ hoist.title }}?</h2>
+    </div>
+    <p class="mt-3 text-slate-700">Up since {{ hoist.raised_at|time:"H:i" }}. It leaves every screen within a few seconds.</p>
+    <div class="mt-5 grid grid-cols-2 gap-3">
+      <button type="button" data-close-sheet class="min-h-14 rounded-xl border-2 border-slate-300 font-bold hover:bg-slate-100">Cancel</button>
+      <button type="submit" autofocus class="min-h-14 rounded-xl bg-red-700 font-bold text-white hover:bg-red-800">Lower</button>
+    </div>
+  </form>
+</div>

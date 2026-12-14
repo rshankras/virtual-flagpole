@@ -1,0 +1,21 @@
+{% extends "flagpole/base.html" %}
+{% block body %}
+<main id="main" class="mx-auto max-w-xl p-5">
+  <h1 class="text-3xl font-bold">Virtual flagpole</h1>
+  <p class="mt-2 text-slate-700">Race signals shown live on phones and the clubhouse screen. Demo with a made-up event.</p>
+  {% for event in events %}
+  <section class="mt-6 rounded-xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
+    <h2 class="text-xl font-semibold">{{ event.name }}</h2>
+    <p class="text-slate-600">{{ event.date|date:"j F Y" }}{% if event.venue %} · {{ event.venue }}{% endif %}</p>
+    <ul class="mt-4 grid gap-2">
+      <li><a class="block rounded-lg bg-blue-700 px-4 py-3 font-semibold text-white hover:bg-blue-800" href="{% url 'flagpole:flagpole' event.slug %}">Flagpole for sailors (phone)</a></li>
+      <li><a class="block rounded-lg bg-slate-800 px-4 py-3 font-semibold text-white hover:bg-slate-900" href="{% url 'flagpole:display' event.slug %}">Clubhouse screen</a></li>
+      <li><a class="block rounded-lg border-2 border-slate-800 px-4 py-3 font-semibold hover:bg-slate-100" href="{% url 'flagpole:officer' event.slug %}">Race officer panel</a></li>
+    </ul>
+  </section>
+  {% empty %}
+  <p class="mt-6">No events yet. Run <code>uv run python manage.py seed_demo</code>.</p>
+  {% endfor %}
+  <p class="mt-6"><a class="text-blue-700 underline" href="{% url 'flagpole:guide' %}">User guide</a></p>
+</main>
+{% endblock %}

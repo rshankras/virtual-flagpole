@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>rshankar.com.sandbox.Flagpole</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>flagpole</string>
+			</array>
+		</dict>
+	</array>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<!-- The demo server runs over plain http on the Mac, on the local network. -->
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+	<key>UILaunchScreen</key>
+	<dict>
+		<!-- Navy with the mast and AP pennant, the same art as the icon (Tools/make-icons.swift). -->
+		<key>UIColorName</key>
+		<string>LaunchBackground</string>
+		<key>UIImageName</key>
+		<string>LaunchFlag</string>
+	</dict>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Flagpole reads race signals from the flagpole server on this network.</string>
+</dict>
+</plist>

@@ -1,0 +1,57 @@
+{
+  "aps": {
+    "timestamp": 1797150852,
+    "event": "update",
+    "content-state": {
+      "signals": [
+        {
+          "id": 9,
+          "code": "AP_NUM",
+          "title": "AP over 4",
+          "meaning": "Racing is postponed by 4 hours from the scheduled starting time.",
+          "note": "",
+          "kind": "flag",
+          "flags": [
+            "AP",
+            "NUM"
+          ],
+          "number": 4,
+          "raised_at": 1797149935
+        },
+        {
+          "id": 8,
+          "code": "L_NUM",
+          "title": "L over 9",
+          "meaning": "Amendment 9 to the sailing instructions has been posted. Read the official notice board.",
+          "note": "",
+          "kind": "flag",
+          "flags": [
+            "L",
+            "NUM"
+          ],
+          "number": 9,
+          "raised_at": 1797149918
+        },
+        {
+          "id": 6,
+          "code": "Y",
+          "title": "Y",
+          "meaning": "Wear a personal flotation device (lifejacket) at all times while afloat today.",
+          "note": "",
+          "kind": "flag",
+          "flags": [
+            "Y"
+          ],
+          "number": null,
+          "raised_at": 1797149387
+        }
+      ],
+      "updated_at": 1797149935
+    },
+    "alert": {
+      "title": "AP over 4 is flying",
+      "body": "Racing is postponed by 4 hours from the scheduled starting time.",
+      "sound": "default"
+    }
+  }
+}

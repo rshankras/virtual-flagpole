@@ -1,0 +1,14 @@
+@import "tailwindcss";
+@source "../templates";
+@source "../templatetags";
+
+@keyframes signal-changed {
+  0%, 40% { box-shadow: 0 0 0 8px rgb(250 204 21); }
+  100% { box-shadow: 0 0 0 0 rgb(250 204 21 / 0); }
+}
+.signal-changed { animation: signal-changed 3s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .signal-changed { animation: none; outline: 6px solid rgb(250 204 21); }
+}
+/* Polling failed: grey out what may be out of date. */
+.stale { opacity: 0.45; filter: grayscale(1); }

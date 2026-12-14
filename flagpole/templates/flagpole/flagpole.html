@@ -1,0 +1,23 @@
+{% extends "flagpole/base.html" %}
+{% block title %}{{ event.name }}: flagpole{% endblock %}
+{% block body %}
+<main id="main" class="mx-auto max-w-xl px-4 pb-10 pt-4">
+  <header class="mb-4 flex items-start justify-between gap-3">
+    <div>
+      <h1 class="text-lg font-bold leading-tight">{{ event.name }}</h1>
+      <p class="text-sm text-slate-600">{{ event.date|date:"j F Y" }}{% if event.venue %} · {{ event.venue }}{% endif %}</p>
+    </div>
+    {% include "flagpole/partials/sound_toggle.html" %}
+  </header>
+  {% include "flagpole/partials/connection.html" %}
+  <div id="live" data-live
+       hx-get="{% url 'flagpole:current' event.slug %}" hx-vals='{"mode": "page"}'
+       hx-trigger="every 3s" hx-include="#state-version" hx-swap="innerHTML">
+    {% include "flagpole/partials/live.html" %}
+  </div>
+  <footer class="mt-8 border-t border-slate-200 pt-4">
+    {% include "flagpole/partials/disclaimer.html" %}
+    <p class="mt-2 text-sm"><a class="text-blue-700 underline" href="{% url 'flagpole:guide' %}#sailors">How this works</a></p>
+  </footer>
+</main>
+{% endblock %}

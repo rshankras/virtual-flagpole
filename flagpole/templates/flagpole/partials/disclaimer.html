@@ -1,0 +1,4 @@
+<p class="text-sm {% if dark %}text-slate-400{% else %}text-slate-600{% endif %}">
+  {{ disclaimer|default:"For information. The official signals are those displayed at the event's signal station." }}
+  {% if event %}Here: {{ event.signal_station }}.{% endif %}
+</p>

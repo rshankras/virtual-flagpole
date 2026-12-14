@@ -1,0 +1,15 @@
+{% load flags %}
+<ol class="mt-2 divide-y divide-slate-200 rounded-xl bg-white ring-1 ring-slate-200">
+  {% for entry in log %}
+  <li class="flex items-center gap-3 px-3 py-2">
+    <time class="w-12 shrink-0 font-mono text-sm tabular-nums" datetime="{{ entry.at|date:'c' }}">{{ entry.at|time:"H:i" }}</time>
+    <span class="shrink-0">{% signal_flags entry.hoist.signal entry.hoist.number "sm" %}</span>
+    <span class="min-w-0 flex-1"><span class="font-semibold">{{ entry.hoist.title }}</span>
+      <span class="{% if entry.action == 'raised' or entry.action == 'restored' %}text-blue-800{% else %}text-slate-600{% endif %}">{{ entry.get_action_display|lower }}</span>
+      {% if entry.action == 'raised' and entry.hoist.note %}<span class="block text-sm text-slate-600">{{ entry.hoist.note }}</span>{% endif %}
+    </span>
+  </li>
+  {% empty %}
+  <li class="px-3 py-3 text-slate-600">Nothing hoisted yet today.</li>
+  {% endfor %}
+</ol>

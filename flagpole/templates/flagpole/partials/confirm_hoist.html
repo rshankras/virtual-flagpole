@@ -1,0 +1,37 @@
+{% load flags %}
+<div class="fixed inset-0 z-10 flex items-end justify-center bg-slate-900/60 p-4 sm:items-center" data-sheet>
+  <form hx-post="{% url 'flagpole:confirm_hoist' event.slug signal.code %}" hx-target="#officer-main" hx-disabled-elt="find button[type=submit]"
+        class="w-full max-w-md rounded-2xl bg-white p-5 shadow-xl" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    {% csrf_token %}
+    <div class="flex items-center gap-4">
+      {% signal_flags signal None "md" %}
+      <h2 id="confirm-title" class="text-2xl font-black">Hoist {{ signal.name }}?</h2>
+    </div>
+    <p class="mt-3 text-slate-700">Sailors will see: <em>{{ meaning_preview }}</em></p>
+    {% if will_lower %}
+    <p class="mt-3 rounded-lg bg-amber-100 p-3 font-semibold text-amber-950">This lowers {% for h in will_lower %}{{ h.title }}{% if not forloop.last %}, {% endif %}{% endfor %}.</p>
+    {% endif %}
+    {% if signal.number_label %}
+    <fieldset class="mt-4">
+      <legend class="font-semibold">{{ signal.number_label }}</legend>
+      <div class="mt-2 flex flex-wrap gap-2">
+        {% for n in numbers %}
+        <label class="cursor-pointer">
+          <input type="radio" name="number" value="{{ n }}" class="peer sr-only" required {% if forloop.first %}autofocus{% endif %}>
+          <span class="flex size-12 items-center justify-center rounded-lg border-2 border-slate-300 text-lg font-bold peer-checked:border-blue-700 peer-checked:bg-blue-700 peer-checked:text-white peer-focus-visible:ring-4 peer-focus-visible:ring-blue-300">{{ n }}</span>
+        </label>
+        {% endfor %}
+      </div>
+    </fieldset>
+    {% endif %}
+    <label class="mt-4 block">
+      <span class="font-semibold">Note <span class="font-normal text-slate-500">(optional)</span></span>
+      <input type="text" name="note" maxlength="140" placeholder="e.g. First flight to the boats at 11:15"
+             class="mt-1 w-full rounded-lg border-2 border-slate-300 p-3">
+    </label>
+    <div class="mt-5 grid grid-cols-2 gap-3">
+      <button type="button" data-close-sheet class="min-h-14 rounded-xl border-2 border-slate-300 font-bold hover:bg-slate-100">Cancel</button>
+      <button type="submit" class="min-h-14 rounded-xl bg-blue-700 font-bold text-white hover:bg-blue-800">Hoist</button>
+    </div>
+  </form>
+</div>

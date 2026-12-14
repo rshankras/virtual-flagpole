@@ -1,0 +1,33 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+node_modules/
+db.sqlite3
+
+# Apple push key: never in the repo
+*.p8
+.env
+
+# Xcode
+ios/build/
+xcuserdata/
+*.xcuserstate
+
+# SwiftPM and macOS
+.build/
+.swiftpm/
+.DS_Store
+
+# Demo recordings (large, rebuilt by demo/make_demo.py)
+demo/out/
+demo/intro.*
+
+# Personal presentation notes
+DEMO-NOTES.md

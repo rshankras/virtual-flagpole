@@ -1,0 +1,7 @@
+{# Shown by app.js when polling fails, so an old signal is never passed off as current. #}
+<div id="connection" hidden role="alert"
+     class="mb-4 rounded-lg border-2 border-amber-500 bg-amber-50 p-3 text-amber-950 {{ extra_class }}">
+  <strong>Connection lost.</strong>
+  Last updated at <span data-last-ok>{{ checked_at|time:"H:i:s" }}</span>.
+  The signals below may have changed since. Check the flagpole.
+</div>

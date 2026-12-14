@@ -1,0 +1,25 @@
+{% load flags %}
+<input type="hidden" id="state-version" name="v" value="{{ version }}">
+<div data-announce="{% for h in flying %}{{ h.title }} is flying. {{ h.meaning }} {% empty %}No signals. Racing is on schedule.{% endfor %}"></div>
+<h2 class="sr-only">Signals flying now</h2>
+<div class="grid gap-[3vmin] {% if flying|length > 1 %}lg:grid-cols-2{% endif %}">
+  {% for h in flying %}
+  <article class="rounded-3xl bg-slate-900 p-[3vmin] ring-4 {% if h.signal.kind == 'message' %}ring-slate-600{% else %}ring-white/80{% endif %}" data-highlight>
+    <div class="flex items-center gap-[3vmin]">
+      <div class="shrink-0 rounded-xl bg-slate-200 p-3">{% signal_flags h.signal h.number "xl" %}</div>
+      <div>
+        <p class="text-[min(2.2vw,1.5rem)] font-semibold uppercase tracking-wide text-slate-400">{% if h.signal.kind == 'message' %}Event message{% else %}Flag signal{% endif %}</p>
+        <h3 class="text-[min(6vw,5rem)] font-black leading-none">{{ h.title }}</h3>
+      </div>
+    </div>
+    <p class="mt-[2vmin] text-[min(4vw,3.25rem)] font-semibold leading-tight">{{ h.meaning }}</p>
+    {% if h.note %}<p class="mt-[1.5vmin] text-[min(3vw,2.25rem)] text-amber-200">{{ h.note }}</p>{% endif %}
+    <p class="mt-[1.5vmin] text-[min(2.6vw,2rem)] text-slate-300">Up since <span class="font-bold text-white">{{ h.raised_at|time:"H:i" }}</span> <span data-ago="{{ h.raised_at|date:'c' }}"></span></p>
+  </article>
+  {% empty %}
+  <div class="text-center" data-highlight>
+    <p class="text-[min(9vw,8rem)] font-black leading-none text-emerald-400">No signals</p>
+    <p class="mt-[2vmin] text-[min(5vw,4rem)] font-semibold">Racing is on schedule.</p>
+  </div>
+  {% endfor %}
+</div>
