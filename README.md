@@ -2,9 +2,9 @@
 
 Race signals from a sailing event, live on every phone, on a clubhouse screen and on a locked iPhone.
 
-[![Virtual flagpole: watch the 76-second demo](demo/thumbnail.png)](demo/demo.mp4)
+![The race officer hoists N over A on the tablet panel, and the iPhone's Dynamic Island shows it two seconds later](demo/preview.gif)
 
-Click the picture to watch the demo (76 seconds, with narration).
+Above: the race officer hoists "N over A", and the iPhone shows it about two seconds later with the app closed. The full demo with narration (76 seconds) is [demo/demo.mp4](demo/demo.mp4); GitHub does not play video files in the browser, so use the download button on that page.
 
 This is a one-day experiment, not a product. It set out to answer one question: can one person build a virtual flagpole well, with the web side in Django templates, Tailwind CSS and HTMX, and a small native iPhone app beside it? The answer is yes, with the limits listed at the end. Everything runs on a laptop with made-up data.
 
